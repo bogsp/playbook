@@ -13,8 +13,8 @@ entry-shape: 'Last: <=160 chars -> refs'
 # Process
 
 Phase: Work
-Last: Completed K-64 lean mode for small projects -> packages/create-playbook/lib/scaffold.js
-Next: Run create-playbook check . and review open items -> 05-kanban.md
+Last: Published create-playbook 3.2.0 (templateVersion 2.1.0, K-66) -> packages/create-playbook/package.json
+Next: Commit and push release state to main -> 05-kanban.md
 Open: 2.1.0 (rule C12) not published (K-66); questions Q-07 to Q-10 logged for discussion -> 02-exploration.md
 In flight: none
 Active Modules: none
