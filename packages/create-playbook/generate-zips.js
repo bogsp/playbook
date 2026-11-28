@@ -1,9 +1,10 @@
 import { execSync } from "child_process";
 import { mkdirSync, existsSync } from "fs";
-import { join } from "path";
+import { resolve, join } from "path";
 
-const templatesDir = join("packages", "create-playbook", "templates");
-const downloadsDir = join("docs", "downloads");
+const rootDir = resolve(".");
+const templatesDir = resolve(rootDir, "packages", "create-playbook", "templates");
+const downloadsDir = resolve(rootDir, "docs", "downloads");
 
 if (!existsSync(downloadsDir)) {
   mkdirSync(downloadsDir, { recursive: true });
@@ -18,8 +19,12 @@ for (const domain of domains) {
 
   if (existsSync(sourceDir)) {
     console.log(`Packaging ${domain} kit into ${outZip}...`);
-    // Use system zip command
-    execSync(`cd "${sourceDir}" && zip -r "../../../../${outZip}" .`, { stdio: "inherit" });
+    if (process.platform === "win32") {
+      const psCmd = `Compress-Archive -Path '${sourceDir}\\*' -DestinationPath '${outZip}' -Force`;
+      execSync(`powershell -NoProfile -Command "${psCmd}"`, { stdio: "inherit" });
+    } else {
+      execSync(`zip -r "${outZip}" .`, { cwd: sourceDir, stdio: "inherit" });
+    }
   } else {
     console.warn(`Warning: Source directory for ${domain} not found at ${sourceDir}`);
   }
