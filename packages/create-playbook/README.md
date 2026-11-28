@@ -38,7 +38,7 @@ The CLI guides you through interactive configuration:
      - Well understood → Adopting existing project (`adopt`)
      - Needs investigating → Auditing existing project before adopting (`audit`)
 4. **Install library?** (software domain only — installs `@bogsp/playbook-software-library`)
-5. **Pipeline mode** — `kit-only` (default; just the six kit files, no flows/contracts/planning docs required) or `full` (complete Discovery-through-Handoff pipeline)
+5. **Pipeline mode** — `kit-only` (default; the kit files (00-guide.md through 06-qa.md plus _refs/, _tests/, and _archives/), no flows/contracts/planning docs required) or `full` (complete Discovery-through-Handoff pipeline)
 6. **Review gate** — how much the AI stops for your approval: `balanced` (default), `strict` (every step), or `lean` (balanced + batched review)
 
 ---
@@ -52,6 +52,16 @@ pnpm dlx create-playbook adopt [--profile=full|lean]
 ```
 
 Scaffolds the `.playbook/` kit and integration files directly into an existing repository.
+
+---
+
+### `check`
+
+Validate kit structure, file budgets, single-home facts, and citation anchors.
+
+```bash
+npx create-playbook check .
+```
 
 ---
 

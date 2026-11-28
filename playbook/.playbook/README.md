@@ -16,7 +16,7 @@ Playbook is how this project keeps its planning and your AI in step: decide befo
 Give your AI the file `.playbook/_index.md` and this message:
 
 ```
-Start a Playbook session. Follow the Session Start in the attached _index.md.
+Start a Playbook session. Read .playbook/_index.md and follow AI Session Rules.
 ```
 
 If your tool can open this repository, say `.playbook/_index.md` instead of attaching it. Either way, your AI works out what it can open, asks you for anything it is missing, tells you what it loaded and where the project stands, and waits for you.
@@ -34,8 +34,8 @@ If your tool can open this repository, say `.playbook/_index.md` instead of atta
 | Your situation | Go to |
 |---|---|
 | New project | [pipeline.md](pipeline.md), **A new project** |
-| Existing project, documented | [adopt.md](https://github.com/bogsp/playbook/blob/main/playbook/.playbook/adopt.md) |
-| Existing project you do not fully understand | [audit.md](https://github.com/bogsp/playbook/blob/main/playbook/.playbook/audit.md) |
+| Existing project, documented | [adopt.md](adopt.md) |
+| Existing project you do not fully understand | [audit.md](audit.md) |
 | Just want session continuity, no pipeline | [kit/00-guide.md](kit/00-guide.md) |
 | Bring a video into the project | [expansions.md](expansions.md), **Video Insights** |
 

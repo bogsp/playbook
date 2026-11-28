@@ -10,97 +10,71 @@ owner: playbook
 
 > **Context-First Scaffolding for AI-Assisted Work**
 
-Playbook keeps AI-assisted projects on track. By establishing structured, human-readable markdown conventions before writing code or content, Playbook ensures that any AI session—in any tool—can pick up seamlessly where the last one left off.
+Playbook keeps AI-assisted projects moving without heavy setup or context drift. By keeping clear Markdown state, rules, and templates inside your repository, any AI assistant—in any tool—can pick up where work left off and stay focused on execution.
 
-It provides a universal architecture tailored for **Software Development**, **Technical Writing**, **Media Production**, and **Manufacturing**.
-
----
-
-## 🚀 Getting Started
-
-Choose the setup method that fits your workflow. All methods generate the exact same lightweight file structure inside your project (`.playbook/`) and step aside.
-
-### 🌐 Non-Technical Users (No Terminal)
-If you prefer not to use command-line tools:
-1. Visit the live **[Playbook Interactive Hub](https://bogsp.github.io/playbook/)**.
-2. Select your domain kit (Software, Writing, Production, or Manufacturing) and setup profile.
-3. Download the generated `.zip` bundle and extract `.playbook/` directly into your project root folder.
+It supports **Software Development**, **Technical Writing**, **Media Production**, and **Manufacturing**, with optional on-demand reference lookups from [`bogsp/playbook`](https://github.com/bogsp/playbook).
 
 ---
 
-### 💻 CLI Terminal (`create-playbook`)
-Scaffold a new or existing repository instantly using `npx`:
+## Getting Started
 
-- Interactive setup wizard: `npx create-playbook`
-- Quick setup in current directory: `npx create-playbook .`
-- Specify profile and domain flags: `npx create-playbook ./my-project --profile lite --domain software`
+### Browser / ZIP Downloads (`bogsp.github.io/playbook`)
+If you prefer a browser entry point or direct bundle downloads:
+1. Open the **[Playbook Hub](https://bogsp.github.io/playbook/)**.
+2. Pick your domain kit (Software, Writing, Production, or Manufacturing) and download the bundle.
+3. Extract `.playbook/` into your project root and point your AI assistant to `.playbook/_index.md`.
 
-#### CLI Flags & Options
-| Flag | Description | Values |
-|---|---|---|
-| `--profile` | Choose template depth | `lite`, `full` |
-| `--domain` | Apply domain-specific vocabulary & workflows | `software`, `writing`, `production`, `manufacturing` |
-| `--git` | Initialize a Git repository automatically | `true`, `false` |
+### CLI (`create-playbook`)
+Scaffold, inspect, update, or validate a Playbook project from the terminal:
 
-*For full CLI details, see the [`create-playbook` package documentation](packages/create-playbook/README.md).*
+- Interactive setup: `pnpm dlx create-playbook` or `npx create-playbook`
+- Scaffold into current folder: `npx create-playbook .`
+- Validate project kit & rules: `npx create-playbook check .`
+- Update existing scaffold: `npx create-playbook update --dry-run`
 
----
+See [`packages/create-playbook/README.md`](packages/create-playbook/README.md) for full CLI commands and options.
 
-### 🤖 Claude Skill / Custom GPTs
-Integrate Playbook directly into Claude or your preferred AI environment.
+### Claude Skill & AI Assistants
+1. Install or reference [`packages/playbook-skill/SKILL.md`](packages/playbook-skill/SKILL.md) (or point your AI assistant directly to `.playbook/_index.md` in an initialized repo).
+2. Ask your assistant to set up or continue work in the current directory.
+3. Let the assistant handle routine state updates in `.playbook/kit/` while you stay focused on decisions and deliverables.
 
-1. **Install the Skill:** Copy the contents of [`packages/playbook-skill/SKILL.md`](packages/playbook-skill/README.md) into your Claude custom instructions or project memory.
-2. **Initialize:** In your chat session, ask Claude:
-   > *"Set up Playbook for a software project in this directory."*
-3. Claude will scaffold the initial `.playbook/` structure and guide you through defining your project's `_index.md` and architecture rules.
-
-*Learn more about the skill build process in [`packages/playbook-skill`](packages/playbook-skill/README.md).*
+See [`packages/playbook-skill/README.md`](packages/playbook-skill/README.md) for installation and build details.
 
 ---
 
-## 📖 How Playbook Works
+## How Playbook Works
 
-Once setup is complete, your project will contain a `.playbook/` directory.
-
-1. **Read the Entry Guide:** Open `.playbook/README.md` to see the recommended session prompt.
-2. **Start AI Sessions:** At the beginning of any AI chat (Claude, Cursor, ChatGPT, Copilot), point the AI to `.playbook/_index.md`.
-3. **Maintain Context:** As work progresses, update the relevant state files in `.playbook/kit/` (e.g., `04-progress.md`, `05-kanban.md`).
+1. **Start at `.playbook/_index.md`:** AI sessions read `.playbook/_index.md` first, then load only the kit files or references needed for the current task.
+2. **Keep state in `.playbook/kit/`:** Active state (`01-process.md`), decisions/notes (`02-exploration.md`), execution (`03-execution.md`), progress (`04-progress.md`), kanban (`05-kanban.md`), and QA (`06-qa.md`) stay close to the repo.
+3. **Enforce structure deterministically:** Run `create-playbook check .` locally and in CI to catch structural drift, budget overruns, and duplicate facts.
 
 ---
 
-## 📦 Workspace Structure
-
-This repository is managed as a `pnpm` monorepo:
+## Workspace Structure
 
 | Path | Description |
 |---|---|
-| [**`playbook/.playbook/`**](playbook/.playbook/README.md) | Canonical reference templates, rules, and domain vocabularies. |
-| [**`playbook/docs/`**](playbook/docs/) | Governance, contract specs, and engineering standards for Playbook itself. |
-| [**`packages/create-playbook/`**](packages/create-playbook/README.md) | CLI generator package published to npm. |
-| [**`packages/playbook-skill/`**](packages/playbook-skill/README.md) | Claude Skill asset builder and documentation. |
-| [**`packages/playbook-software-library/`**](packages/playbook-software-library/README.md) | Core programmatic utilities and schema checks. |
+| [`.playbook/`](.playbook/README.md) | This repository's active Playbook entry, rules, and kit state |
+| [`playbook/`](playbook/.playbook/README.md) | Canonical template sources for `.playbook/` and `docs/` |
+| [`packages/create-playbook/`](packages/create-playbook/README.md) | CLI scaffolding, check, and update package |
+| [`packages/playbook-skill/`](packages/playbook-skill/README.md) | Claude Skill definition and template asset builder |
+| [`packages/playbook-software-library/`](packages/playbook-software-library/README.md) | Reusable software concerns, integrations, and solutions |
+| [`docs/`](docs/) | Hub page (`https://bogsp.github.io/playbook/`), ZIP bundles, and protocol guides |
 
 ---
 
-## 🛠️ Local Development & Contributing
+## Local Development
 
-### Prerequisites
-- **Node.js**: `>=18.0.0`
-- **pnpm**: `>=8.0.0`
-
-### Setup
-- Clone the repository: `git clone https://github.com/bogsp/playbook.git`
-- Navigate: `cd playbook`
-- Install workspace dependencies: `pnpm install`
-- Run drift validation: `node packages/check-drift.mjs`
+- **Prerequisites:** Node.js `>=18.0.0` and `pnpm`
+- **Install dependencies:** `pnpm install`
+- **Build templates & bundles:** `pnpm build`
+- **Check drift & tests:** `pnpm check:drift && pnpm test`
 
 ---
 
-## 🔗 Resources & Guides
-- **Live Web App & Docs:** [bogsp.github.io/playbook](https://bogsp.github.io/playbook/)
-- **The Context Kit Guide:** Available on [Raket.ph](https://raket.ph)
+## Links & License
 
----
-
-## 📄 License
-Licensed under the [MIT License](LICENSE).
+- **Live Hub:** [bogsp.github.io/playbook](https://bogsp.github.io/playbook/)
+- **Repository:** [github.com/bogsp/playbook](https://github.com/bogsp/playbook)
+- **License:** [MIT](LICENSE)
