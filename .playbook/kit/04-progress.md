@@ -52,3 +52,4 @@ entry-shape: 'date | Completed|Decided|Fixed | <=160 chars | refs'
 2026-11-29 | Completed | Shipped create-playbook check subcommand for K-58 | -> packages/create-playbook/lib/check.js
 2026-11-29 | Completed | Added K-60 single-home fact duplication check to create-playbook check | -> packages/create-playbook/lib/check.js
 2026-11-29 | Completed | Added K-63 positional section citation warning to create-playbook check | -> packages/create-playbook/lib/check.js
+2026-11-29 | Completed | Added K-64 lean pipeline mode option and minimal scaffold path | -> packages/create-playbook/lib/scaffold.js

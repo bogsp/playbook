@@ -23,6 +23,7 @@ entry-shape: '[K-nn] title <=80 | type | blocked-by | -> link'
 [K-66] Publish create-playbook with C12 (templateVersion 2.1.0; package version bump) | SYNC | Creator go-ahead | -> CHANGELOG.md
 
 ## Done
+[K-64] Lean mode for small projects | DDA | done 2026-11-29 | -> _refs/questions/Q-12.md
 [K-63] Stable anchors for citations, not section numbers | DDA | done 2026-11-29 | -> _refs/questions/Q-12.md
 [K-60] One home per fact; checker flags duplicates | DDA | done 2026-11-29 | -> _refs/questions/Q-12.md
 [K-58] Ship a `playbook check` validator | CODE | done 2026-11-29 | -> _refs/questions/Q-01.md

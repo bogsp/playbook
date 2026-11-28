@@ -100,6 +100,7 @@ async function runInit(nameArg) {
 
   // Pipeline mode
   const pipelineMode = await choose("\n  How much of the pipeline do you want?", [
+    { value: "lean", label: "Lean (small projects)", description: "minimal entry, three kit files, and one planning doc — low overhead with core stage gates" },
     { value: "kit-only", label: "Kit only (recommended)", description: "just the six kit files — no flows, contracts, or planning docs required to start" },
     { value: "full", label: "Full pipeline", description: "Discovery through Handoff — flows and contracts before planning docs, planning docs before code" },
   ]);
