@@ -10,7 +10,7 @@ function parseFrontmatter(content) {
     const kv = line.match(/^([A-Za-z0-9_-]+):\s*(.+)$/);
     if (!kv) continue;
     const key = kv[1].trim();
-    const rawVal = kv[2].trim().replace(/^["']|["']$/g, "");
+    const rawVal = kv[2].trim().replace(/^["\x27]|["\x27]$/g, "");
     meta[key] = /^\d+$/.test(rawVal) ? Number(rawVal) : rawVal;
   }
   return meta;
@@ -25,12 +25,47 @@ function extractOwnsEntries(content) {
     if (inlineMatch) {
       const paths = inlineMatch[1]
         .split(/[,;]/)
-        .map((s) => s.trim().replace(/^[`'"']|[`'"']$/g, ""))
+        .map((s) => s.trim().replace(/^[\x60"\x27]|[\x60"\x27]$/g, ""))
         .filter(Boolean);
       entries.push({ line: i + 1, paths, context: line.trim().slice(0, 90) });
     }
   }
   return entries;
+}
+
+async function collectMarkdownFiles(dir, skipSegments = ["_archives"]) {
+  const results = [];
+  if (!existsSync(dir)) return results;
+  const entries = await readdir(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    const fullPath = join(dir, entry.name);
+    const norm = fullPath.replace(/\\/g, "/");
+    if (skipSegments.some((seg) => norm.includes("/" + seg + "/") || norm.endsWith("/" + seg))) continue;
+    if (entry.isDirectory()) {
+      results.push(...(await collectMarkdownFiles(fullPath, skipSegments)));
+    } else if (entry.isFile() && entry.name.endsWith(".md")) {
+      results.push(fullPath);
+    }
+  }
+  return results;
+}
+
+function stripFrontmatter(content) {
+  return content.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n)?/, "");
+}
+
+function normalizeFactLine(line) {
+  const trimmed = line.trim();
+  if (!trimmed || trimmed.startsWith("#") || trimmed === "---" || trimmed.includes("->")) return "";
+  const cleaned = trimmed
+    .replace(/^[-*+]\s+/, "")
+    .replace(/^\d+[.)]\s+/, "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[\x60*_]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+  return cleaned.length >= 28 ? cleaned : "";
 }
 
 export async function handleCheck(targetDir = process.cwd()) {
@@ -42,10 +77,10 @@ export async function handleCheck(targetDir = process.cwd()) {
   const warnings = [];
   const checksRun = [];
 
-  console.log(`\n  [create-playbook] Checking: ${resolved}\n`);
+  console.log("\n  [create-playbook] Checking: " + resolved + "\n");
 
   if (!existsSync(playbookDir)) {
-    console.error(`  ❌ Missing .playbook directory at ${resolved}`);
+    console.error("  ❌ Missing .playbook directory at " + resolved);
     process.exit(1);
   }
 
@@ -53,7 +88,7 @@ export async function handleCheck(targetDir = process.cwd()) {
   const requiredFiles = ["_index.md", "rules.md", "kit/01-process.md", "kit/05-kanban.md"];
   for (const rel of requiredFiles) {
     if (!existsSync(join(playbookDir, rel))) {
-      errors.push(`Missing required file: .playbook/${rel}`);
+      errors.push("Missing required file: .playbook/" + rel);
     }
   }
   const versionPath = join(playbookDir, ".version");
@@ -76,13 +111,13 @@ export async function handleCheck(targetDir = process.cwd()) {
       const maxLineLen = lines.reduce((acc, l) => Math.max(acc, l.length), 0);
 
       if (typeof meta["max-bytes"] === "number" && bytes > meta["max-bytes"]) {
-        warnings.push(`kit/${entry.name}: ${bytes}B exceeds max-bytes (${meta["max-bytes"]}B)`);
+        warnings.push("kit/" + entry.name + ": " + bytes + "B exceeds max-bytes (" + meta["max-bytes"] + "B)");
       }
       if (typeof meta["max-lines"] === "number" && lineCount > meta["max-lines"]) {
-        warnings.push(`kit/${entry.name}: ${lineCount} lines exceeds max-lines (${meta["max-lines"]})`);
+        warnings.push("kit/" + entry.name + ": " + lineCount + " lines exceeds max-lines (" + meta["max-lines"] + ")");
       }
       if (typeof meta["line-max"] === "number" && maxLineLen > meta["line-max"]) {
-        warnings.push(`kit/${entry.name}: max line length ${maxLineLen} exceeds line-max (${meta["line-max"]})`);
+        warnings.push("kit/" + entry.name + ": max line length " + maxLineLen + " exceeds line-max (" + meta["line-max"] + ")");
       }
     }
   }
@@ -100,30 +135,54 @@ export async function handleCheck(targetDir = process.cwd()) {
       for (const p of item.paths) {
         const norm = p.replace(/\\/g, "/").replace(/\/$/, "");
         const prev = ownershipMap.get(norm) || [];
-        prev.push(`${file.split(/[/\\]/).slice(-2).join("/")}:${item.line}`);
+        prev.push(file.split(/[/\\]/).slice(-2).join("/") + ":" + item.line);
         ownershipMap.set(norm, prev);
       }
     }
   }
   for (const [ownedPath, owners] of ownershipMap.entries()) {
     if (owners.length > 1) {
-      warnings.push(`Overlapping owns: "${ownedPath}" declared at ${owners.join(", ")}`);
+      warnings.push("Overlapping owns: \"" + ownedPath + "\" declared at " + owners.join(", "));
     }
   }
 
-  console.log(`  Checks run: ${checksRun.join(", ")}`);
+  checksRun.push("single-home fact check");
+  const mdFiles = await collectMarkdownFiles(playbookDir);
+  const factLocations = new Map();
+  for (const file of mdFiles) {
+    const body = stripFrontmatter(await readFile(file, "utf8"));
+    const lines = body.split(/\r?\n/);
+    const rel = file.replace(/\\/g, "/").split(".playbook/").pop();
+    lines.forEach((rawLine, idx) => {
+      const normFact = normalizeFactLine(rawLine);
+      if (!normFact) return;
+      const list = factLocations.get(normFact) || [];
+      if (!list.some((item) => item.file === rel)) {
+        list.push({ file: rel, line: idx + 1, sample: rawLine.trim().slice(0, 80) });
+      }
+      factLocations.set(normFact, list);
+    });
+  }
+  for (const [, locs] of factLocations.entries()) {
+    if (locs.length > 1) {
+      const where = locs.map((l) => l.file + ":" + l.line).join(", ");
+      warnings.push("Repeated fact across files (use one home or -> pointer): " + where + " — \"" + locs[0].sample + "\"");
+    }
+  }
+
+  console.log("  Checks run: " + checksRun.join(", "));
 
   if (warnings.length > 0) {
     console.log("\n  Warnings:");
-    for (const w of warnings) console.log(`    ! ${w}`);
+    for (const w of warnings) console.log("    ! " + w);
   }
 
   if (errors.length > 0) {
     console.log("\n  Errors:");
-    for (const e of errors) console.log(`    ❌ ${e}`);
+    for (const e of errors) console.log("    ❌ " + e);
     console.log();
     process.exit(1);
   }
 
-  console.log(`\n  ✓ Check passed (${warnings.length} warning(s)).\n`);
+  console.log("\n  ✓ Check passed (" + warnings.length + " warning(s)).\n");
 }
