@@ -51,3 +51,4 @@ entry-shape: 'date | Completed|Decided|Fixed | <=160 chars | refs'
 2026-11-29 | Completed | Finished K-62 protected files list, .version checks & rebuilt templates/assets | -> packages/create-playbook/lib/update.js
 2026-11-29 | Completed | Shipped create-playbook check subcommand for K-58 | -> packages/create-playbook/lib/check.js
 2026-11-29 | Completed | Added K-60 single-home fact duplication check to create-playbook check | -> packages/create-playbook/lib/check.js
+2026-11-29 | Completed | Added K-63 positional section citation warning to create-playbook check | -> packages/create-playbook/lib/check.js

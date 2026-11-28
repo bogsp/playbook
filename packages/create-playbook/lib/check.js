@@ -68,6 +68,24 @@ function normalizeFactLine(line) {
   return cleaned.length >= 28 ? cleaned : "";
 }
 
+function findPositionalSectionRefs(content) {
+  const findings = [];
+  const lines = content.split(/\r?\n/);
+  let inFence = false;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (/^```/.test(line.trim())) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+    if (/\b(?:section|sec\.|chapter|ch\.)\s+\d+(?:\.\d+)+\b/i.test(line) || /(?:^|\s)§\s*\d+/i.test(line)) {
+      findings.push({ line: i + 1, sample: line.trim().slice(0, 80) });
+    }
+  }
+  return findings;
+}
+
 export async function handleCheck(targetDir = process.cwd()) {
   const resolved = resolve(targetDir);
   const playbookDir = join(resolved, ".playbook");
@@ -167,6 +185,15 @@ export async function handleCheck(targetDir = process.cwd()) {
     if (locs.length > 1) {
       const where = locs.map((l) => l.file + ":" + l.line).join(", ");
       warnings.push("Repeated fact across files (use one home or -> pointer): " + where + " — \"" + locs[0].sample + "\"");
+    }
+  }
+
+  checksRun.push("citation anchor check");
+  for (const file of mdFiles) {
+    const body = stripFrontmatter(await readFile(file, "utf8"));
+    const rel = file.replace(/\\/g, "/").split(".playbook/").pop();
+    for (const ref of findPositionalSectionRefs(body)) {
+      warnings.push("Positional section citation in " + rel + ":" + ref.line + " (prefer #anchor, file path, or ID): \"" + ref.sample + "\"");
     }
   }
 
