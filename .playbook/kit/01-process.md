@@ -17,4 +17,3 @@ Last: Published create-playbook 3.2.0 (K-66) & added on-demand fetch/recalibrati
 Next: Trim kit budgets/warnings or pick next kanban item -> 05-kanban.md
 Open: Questions Q-07 to Q-10 logged for discussion -> 02-exploration.md
 In flight: none
-Active Modules: none
