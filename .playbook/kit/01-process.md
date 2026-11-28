@@ -13,8 +13,8 @@ entry-shape: 'Last: <=160 chars -> refs'
 # Process
 
 Phase: Work
-Last: Completed K-58 check subcommand -> packages/create-playbook/lib/check.js
-Next: Start K-60 (one home per fact / duplicate check) or K-63 -> 05-kanban.md
+Last: Logged D-02 upgrade strategy -> .playbook/kit/_refs/decisions/D-02.md
+Next: Tackle K-60 (one home per fact / duplicate check) or K-63 (stable citation anchors) -> 05-kanban.md
 Open: 2.1.0 (rule C12) not published (K-66); questions Q-07 to Q-10 logged for discussion -> 02-exploration.md
 In flight: none
 Active Modules: none
