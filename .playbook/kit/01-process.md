@@ -13,9 +13,8 @@ entry-shape: 'Last: <=160 chars -> refs'
 # Process
 
 Phase: Work
-Last: Published create-playbook 3.2.0 (templateVersion 2.1.0, K-66) -> packages/create-playbook/package.json
-Next: Commit and push release state to main -> 05-kanban.md
-Open: 2.1.0 (rule C12) not published (K-66); questions Q-07 to Q-10 logged for discussion -> 02-exploration.md
+Last: Published create-playbook 3.2.0 (K-66) & added on-demand fetch/recalibration/hints -> 04-progress.md
+Next: Trim kit budgets/warnings or pick next kanban item -> 05-kanban.md
+Open: Questions Q-07 to Q-10 logged for discussion -> 02-exploration.md
 In flight: none
 Active Modules: none
-Active Expansions: CLI Expansion Roadmap & Stage-Gate Governance | Locked | rules.md, pipeline.md
