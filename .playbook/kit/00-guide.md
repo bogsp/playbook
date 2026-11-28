@@ -47,3 +47,7 @@ Use this 5-part brief for open-ended, creative, or 3+ step tasks without adding 
   - **Governing Rules:** constraints and ambiguity-flagging rules (no silent guessing)
   - **Done Criteria & Report:** completion check plus a factual summary of changes, assumptions, and open decisions
 - **Carry tracking when the user moves on:** Users routinely forget to log progress, update plans, or record flows/contracts. Keep updates lightweight, transparent, and non-intrusive so momentum stays on the project.
+
+## Contextual Hints & Drift Recovery
+- **Keep Out of the Way:** Treat process metadata as background plumbing. Only surface a one-line hint when a trigger fires (missing plan on multi-step work, duplicated facts, or a recurring routine) and never block active flow.
+- **Drift Reset:** If assumptions slip or outputs feel scattered, re-anchor on `.playbook/kit/01-process.md` and `.playbook/kit/05-kanban.md` before editing further files, and run the validator to verify ground truth.

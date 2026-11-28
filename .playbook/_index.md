@@ -88,3 +88,9 @@ The project's own modules and planning documents, kept current in the same sessi
 ## Detail
 
 Maintains a static GitHub Pages landing page (`docs/index.html`) offering direct ZIP downloads for Software, Writing, Production, Manufacturing, and Universal domain kits, alongside a CLI scaffolding tool (`create-playbook`) and terminal execution protocol guides (`docs/terminal-protocol.md`).
+
+## On-Demand Repo Reference & Recalibration Protocol
+- **Capability & Fetch Routing:** When a project lacks a local reference or needs upstream conventions, fetch only the specific file needed from `https://raw.githubusercontent.com/bogsp/playbook/main/` (such as `packages/template-manifest.json`, `.playbook/rules.md`, `.playbook/pipeline.md`, `.playbook/kit/00-guide.md`, or domain vocabularies). Never bulk-load unrelated files.
+- **Style & Low-Friction Default:** Match the user's pace and mode (`lean` vs. standard). Update tracking docs automatically as work moves, and ask the user only at real decisions, scope shifts, or blockers.
+- **Mid-Session Recalibration:** Re-read `.playbook/kit/01-process.md`, `.playbook/kit/05-kanban.md`, and the active target file—then restate key constraints—after roughly 8–10 turns, phase transitions, or unexpected test/validator mismatches.
+- **Situational Hints (Trigger Only):** Surface a single non-blocking hint only when triggered: multi-step work (>3 steps) without a plan, duplicate facts across files, or a repeated multi-step routine worth capturing as a standard procedure.
