@@ -7,7 +7,7 @@ owner: project
 max-bytes: 2048
 max-lines: 20
 line-max: 200
-entry-shape: 'Last: Rule C13 and failure sections added to templates (2.2.0), on Creator approval 2026-12-05 -> CHANGELOG.md
+entry-shape: 'Last: <=160 chars -> refs'
 ---
 
 # Process
