@@ -23,7 +23,7 @@ What a successful run looks like — what goes in, what happens, what comes out.
 
 ## Failures
 
-Every way this path can go wrong and what happens in each case.
+Every way this path can go wrong and what happens in each case. For each error kind: condition, result, what is left behind, who handles it.
 
 ## Edge Cases
 
@@ -39,5 +39,5 @@ Rules every implementation must follow without exception.
 
 ---
 
-N/A — this section was considered and does not apply
+N/A — [reason] — this section was considered and does not apply (a reason is required)
 TODO — not yet written; blocks status: active

@@ -10,6 +10,15 @@ owner: playbook
 
 Template versions. The current version is `templateVersion` in `packages/template-manifest.json`. Each scaffolded project records the version it started from in `.playbook/.version`.
 
+## 2.2.0 — 2026-12-05
+
+- New core rule C13 in `.playbook/rules.md`: design for failure. Planning documents, flows and contracts state their failure paths; a component does one thing and names any side effect (or says none); a coordinator or sequencer decides and routes, one executor outside it acts; every ticket or resource opened is closed on every path; `N/A` needs a reason on the same line.
+- `templates/component.md` gains **Failure Paths** (table with a test per row) and **Side Effects**.
+- `templates/coordinator.md` gains **Roads**, **Events and Actions** (`step(state, event) -> (state, actions)`), **Failure Routing** and **Side-Effect Ledger**.
+- Flow template: Undoing Steps may not be a bare `N/A`, and every step has an error branch. Contract template: Failures lists each error kind with condition, result, what is left behind, and handler; `N/A` needs a reason.
+- Origin: Project Sage standard D219 (`docs/standards/design-for-failure.md` in that project), proposed by the Creator on 2026-12-05 and approved in chat for Playbook the same day.
+- Existing projects are not upgraded automatically. To adopt C13, copy the rule line and the new template sections; rule IDs are unchanged.
+
 ## 2.1.0 — 2026-11-05
 
 - New core rule C12 in `.playbook/rules.md`: fix the source; never work around it. When a requirement, interface, rule, or limit does not fit the work, stop and flag it (C1); a dummy argument, stub, adapter, duplicate, silent exception, content bent to fit a limit, or patch that leaves the cause in place is a workaround. The human decides how the source is fixed. Applies to every project and is not weakened by project rules (X).

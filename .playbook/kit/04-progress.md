@@ -33,3 +33,5 @@ entry-shape: 'date | Completed|Decided|Fixed | <=160 chars | refs'
 2026-11-29 | Completed | Added K-64 lean pipeline mode option and minimal scaffold path | -> packages/create-playbook/lib/scaffold.js
 2026-11-29 | Completed | Bumped create-playbook to 3.2.0 with templateVersion 2.1.0 (K-66) | -> packages/create-playbook/package.json
 2026-11-29 | Completed | Added on-demand repo fetch, recalibration, situational hints, and CI check -> .github/workflows/playbook-check.yml
+2026-12-05 | Decided | Creator approved in chat: push Sage's failure-path standard to Playbook as rule C13 and template sections (same route as C12; Q-10 stage-gate question still open) | CHANGELOG.md
+2026-12-05 | Completed | K-70 templateVersion 2.2.0: C13; Failure Paths and Side Effects in component; Roads, Events, Failure Routing, Ledger in coordinator; flow and contract notes; skill assets rebuilt; drift, budget and e2e pass | CHANGELOG.md

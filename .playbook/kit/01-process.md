@@ -7,13 +7,13 @@ owner: project
 max-bytes: 2048
 max-lines: 20
 line-max: 200
-entry-shape: 'Last: <=160 chars -> refs'
+entry-shape: 'Last: Rule C13 and failure sections added to templates (2.2.0), on Creator approval 2026-12-05 -> CHANGELOG.md
 ---
 
 # Process
 
 Phase: Work
-Last: Published create-playbook 3.2.0 (K-66) & added on-demand fetch/recalibration/hints -> 04-progress.md
+Last: Added rule C13 and failure sections to templates (templateVersion 2.2.0), on Creator approval 2026-12-05 -> CHANGELOG.md
 Next: Trim kit budgets/warnings or pick next kanban item -> 05-kanban.md
-Open: Questions Q-07 to Q-10 logged for discussion -> 02-exploration.md
+Open: 2.2.0 not published; questions Q-07 to Q-10 logged for discussion -> 02-exploration.md
 In flight: none

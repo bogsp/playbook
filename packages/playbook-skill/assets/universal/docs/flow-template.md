@@ -56,7 +56,7 @@ Narrative — what happens at each step, what decisions are made, what can go wr
 
 ## Undoing Steps
 
-_(Required when scope is journey or sequence — what happens if this path fails halfway through)_
+_(Required when scope is journey or sequence — what happens if this path fails halfway through. Never a bare `N/A`: say why nothing needs undoing, or what undoes it. Every step above has an `err` branch naming its failure event.)_
 
 ## Child Paths
 
