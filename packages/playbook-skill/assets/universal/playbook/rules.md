@@ -12,7 +12,7 @@ The rules your AI follows in every session, written once so the same rules apply
 
 | Group | Applies | What it covers |
 |---|---|---|
-| Core (C) | always | flagging unclear work, no placeholders, sync checks, keeping the project's identity current, delivering files, marking changes in progress, keeping only current information, fixing causes instead of working around them, and designing for failure |
+| Core (C) | always | flagging unclear work, no placeholders, sync checks, keeping the project's identity current, delivering files, marking changes in progress, keeping only current information, fixing causes instead of working around them, designing for failure, and explaining IDs and terms in plain words |
 | Dependencies (D) | always | declaring and justifying anything brought in from outside, and how areas depend on each other |
 | Pipeline (P) | `pipeline-mode: full` | flows and contracts before planning documents, planning documents before work |
 | Project (X) | this project only | rules added for this project, kept in `_index.md` |
@@ -40,6 +40,7 @@ Every rule appears once, grouped by what it governs. IDs are stable — cite the
 - **C11** Keep only current information in live files. When something is finished, replaced or unused, move it to `_archives/` and leave one pointer line. A retired planning document leaves the project map too (see Planning Documents in `maintenance.md`).
 - **C12** Fix the source; never work around it. When a requirement, interface, rule, or limit does not fit the work, stop and flag it (C1) instead of adding a workaround. A workaround is anything that makes the mismatch pass without removing it: a dummy argument, a stub or adapter, duplicated code, a silent exception to a rule, content bent to meet a size or format limit, or a patch that leaves the cause in place. Name the cause and let the human decide how the source is fixed.
 - **C13** Design for failure. Every planning document, flow and contract states its failure paths as well as the ideal path: each flow step has an error branch, each contract lists every error kind (condition, result, what is left behind, who handles it), and each component says what it does on failure and names any side effect it has (or says none). A component does one thing; a coordinator or sequencer decides and routes, and one executor outside it acts. Every ticket or resource opened is closed on every path. A section may say `N/A` only with the reason on the same line.
+- **C14** Say what an ID means. In chat, never refer to a decision, question, ticket, task, flag or rule by its ID alone (D-04, Q-02, K-12, C4), and never ask for a decision, approval or choice by ID. Give the plain-language summary first: what it is, what is being decided, the options, and your recommendation; the ID may follow in brackets for the file trail. IDs stay in files for traceability; the explanation lives in chat. Define any acronym or technical term on first use.
 
 ### Dependencies — always apply
 

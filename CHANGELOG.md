@@ -10,6 +10,13 @@ owner: playbook
 
 Template versions. The current version is `templateVersion` in `packages/template-manifest.json`. Each scaffolded project records the version it started from in `.playbook/.version`.
 
+## 2.3.0 — 2026-12-12
+
+- New core rule C14 in `.playbook/rules.md`: say what an ID means. In chat, an ID (decision, question, ticket, task, flag or rule) is never used alone and never asked about alone; the plain-language summary comes first, with options and a recommendation, and acronyms and technical terms are defined on first use. IDs stay in files for traceability.
+- The core-rules row in the rules table names the new rule.
+- Origin: the project owner of `agency-in-a-box` could not be expected to memorize IDs such as D-04 or Q-02 when asked to approve them; requested on 2026-12-12 so other users avoid the same frustration.
+- Existing projects are not upgraded automatically. To adopt C14, copy the rule line and the table wording; rule IDs are unchanged. Packages are not republished by this entry.
+
 ## 2.2.0 — 2026-12-05
 
 - New core rule C13 in `.playbook/rules.md`: design for failure. Planning documents, flows and contracts state their failure paths; a component does one thing and names any side effect (or says none); a coordinator or sequencer decides and routes, one executor outside it acts; every ticket or resource opened is closed on every path; `N/A` needs a reason on the same line.

@@ -13,7 +13,7 @@ entry-shape: 'Last: <=160 chars -> refs'
 # Process
 
 Phase: Work
-Last: K-73 fixed check.js placeholder false positive (CLI 3.3.1); K-74 closed (K-67/K-68 stamped done 2026-11-26, confirmed via progress log) -> 05-kanban.md
+Last: K-75 added core rule C14 (explain IDs in plain words), templateVersion 2.3.0; packages not yet republished -> CHANGELOG.md
 Next: Resolve Q-07 to Q-10 (02-exploration.md), then pipeline optimizations
 Open: questions Q-07 to Q-10 logged for discussion -> 02-exploration.md
 In flight: none
