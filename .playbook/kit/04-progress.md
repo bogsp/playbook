@@ -6,26 +6,13 @@ archive_rule: 'Over budget, the oldest lines move verbatim to _archives/progress
 owner: project
 max-bytes: 6144
 max-lines: 40
-line-max: 240
+line-max: 250
 entry-shape: 'date | Completed|Decided|Fixed | <=160 chars | refs'
 ---
 
-2026-11-05 | Corrected | Earlier drift note wrongly said 3.1.11 was built from the stale files; the published package holds the full 2.0.0 documents; note rewritten | _refs/design/template-drift-2026-11-05.md
-2026-11-05 | Decided | Creator: Playbook work parked; Sage focuses on Core Sage. Logged Q-07 to Q-10 and a Q-06 note for later discussion | 02-exploration.md
-2026-11-26 | Decided | Keep orchestration opt-in/light; make AI proactively guide start with progressive disclosure | -> _refs/questions/Q-11.md
-2026-11-26 | Decided | Get out of the way at start, use cue-driven progressive disclosure, and embed Playbook standards into lead/worker briefs | -> _refs/questions/Q-11.md
-2026-11-26 | Completed | Applied Q-11 light-touch start, cue-driven progressive disclosure, and lead/worker brief standards to _index.md, 00-guide.md, and pipeline.md | -> _refs/questions/Q-11.md
-2026-11-26 | Completed | Embedded core AI directives for forgetful-user tracking and quiet transparency in _index.md, 00-guide.md, and Q-11.md | -> _refs/questions/Q-11.md
-2026-11-26 | Fixed | Replaced conflicting Session Start in .playbook/_index.md with separated AI Session Rules and Human Guide | -> _refs/questions/Q-11.md
-2026-11-26 | Completed | Audited rules.md and aligned playbook/.playbook/_index.md with AI Session Rules and Human Guide (K-68) | -> _refs/questions/Q-11.md
-2026-11-26 | Completed | Added automatic house-rule capture (X1, X2...) for explicit methods and recurring preferences to _index.md and template _index.md | -> _refs/questions/Q-11.md
-2026-11-26 | Decided | Logged Q-12 to design low-friction Playbook upgrade/migration preserving project state and X rules | -> _refs/questions/Q-12.md
-2026-11-26 | Completed | Upgraded create-playbook update with framework sync, preservation & --dry-run | -> _refs/questions/Q-12.md
-2026-11-26 | Completed | Committed CLI --dry-run flag and synced .playbook/pipeline.md cleanly | -> _refs/questions/Q-12.md
-2026-11-26 | Completed | Dropped K-59/K-61, ordered viable K-62..K-64, added X2/X3 rules, cleaned ref | -> 05-kanban.md
 2026-11-28 | Completed | Extracted video insights and logged Q-13 / K-69 for workflow distillation & Task Brief | -> _refs/questions/Q-13.md
 2026-11-29 | Completed | Applied Q-13 / K-69 updates (Task Brief, workflow distillation, video-insights path) | -> _refs/questions/Q-13.md
-\n2026-11-29 | In Progress | Added protected file list, hash drift warnings & .version stamping to update.js | -> packages/create-playbook/lib/update.js\n
+2026-11-29 | Decided | Added protected file list, hash drift warnings & .version stamping to update.js | -> packages/create-playbook/lib/update.js
 2026-11-29 | Completed | Finished K-62 protected files list, .version checks & rebuilt templates/assets | -> packages/create-playbook/lib/update.js
 2026-11-29 | Completed | Shipped create-playbook check subcommand for K-58 | -> packages/create-playbook/lib/check.js
 2026-11-29 | Completed | Added K-60 single-home fact duplication check to create-playbook check | -> packages/create-playbook/lib/check.js
@@ -35,3 +22,9 @@ entry-shape: 'date | Completed|Decided|Fixed | <=160 chars | refs'
 2026-11-29 | Completed | Added on-demand repo fetch, recalibration, situational hints, and CI check -> .github/workflows/playbook-check.yml
 2026-12-05 | Decided | Creator approved in chat: push Sage's failure-path standard to Playbook as rule C13 and template sections (same route as C12; Q-10 stage-gate question still open) | CHANGELOG.md
 2026-12-05 | Completed | K-70 templateVersion 2.2.0: C13; Failure Paths and Side Effects in component; Roads, Events, Failure Routing, Ledger in coordinator; flow and contract notes; skill assets rebuilt; drift, budget and e2e pass | CHANGELOG.md
+2026-12-11 | Fixed | Ran create-playbook check on this repo; fixed stray literal \n and invalid "In Progress" status on a 2026-11-29 entry; bumped line-max 240->250 for the 246-char K-70 line (X4) | -> 05-kanban.md
+2026-12-11 | Decided | Logged X4 (budget overage handling: bump threshold + queue archive roll-over) in _index.md Project Rules, per Creator's standing instruction | _index.md
+2026-12-11 | Decided | Refined X4 via LJS: hard cap = 1.2x declared threshold; under cap bump+queue, over cap archive now and restore the value | _index.md
+2026-12-11 | Completed | K-71: bumped create-playbook 3.2.0->3.3.0, playbook-skill 3.1.0->3.2.0 for templateVersion 2.2.0; build, zips, e2e test, budget and drift checks all pass | CHANGELOG.md
+2026-12-11 | Completed | K-72: rolled 2026-11-05/11-26 entries (13 lines) to _archives/progress/2026-11.md, restoring 04-progress.md headroom | -> _archives/progress/2026-11.md
+2026-12-11 | Completed | Rolled K-65 out of kanban Done (12->11) to _archives/kanban/done-2026-11.md; flagged K-67/K-68 no-date anomaly as K-74 | -> 05-kanban.md

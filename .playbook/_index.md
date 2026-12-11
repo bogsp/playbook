@@ -70,6 +70,7 @@ Rules specific to this project, appended as `X1`, `X2`, … and never edited int
 - **X1 (Terminal Protocol)** When executing terminal-driven workflows, adhere strictly to the Terminal Execution Protocol (`docs/terminal-protocol.md`): issue precise, deterministic commands, require explicit stdout/stderr feedback from the user, and never guess error states.
 - **X2 (No Python / Clean Project)** Never introduce Python code or scripts into the project; keep the project clean by removing unneeded docs or files when pruning non-viable work.
 - **X3 (Bash Commands on No Repo Access)** When a session has no direct access to the repo, provide clear bash commands so results can be pasted directly into the chat.
+- **X4 (Budget Overage Handling)** Each kit-file threshold (max-bytes / max-lines / line-max) has a hard cap of 1.2x its declared value (round to a clean number), set via LJS: lookup found soft/hard dual-limit patterns (log rotation, linters) typically allow ~10-20% headroom before forcing action; justified as simple, self-documenting in frontmatter, and proportional across files of any size; selected 1.2x as the upper bound. On overage: at or under the hard cap, temporarily raise that one threshold to fit and queue the file for its next archive roll-over. Over the hard cap, raising is not viable — trigger the roll-over immediately instead (archive_rule in that file's frontmatter) and restore the threshold to its declared value. Either way, tell the user plainly that archiving is now due or has been done.
 
 ---
 
