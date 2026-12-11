@@ -57,9 +57,12 @@ function stripFrontmatter(content) {
 function normalizeFactLine(line) {
   const trimmed = line.trim();
   if (!trimmed || trimmed.startsWith("#") || trimmed === "---" || trimmed.includes("->")) return "";
-  const cleaned = trimmed
-    .replace(/^[-*+]\s+/, "")
-    .replace(/^\d+[.)]\s+/, "")
+  const delisted = trimmed.replace(/^[-*+]\s+/, "").replace(/^\d+[.)]\s+/, "");
+  // A whole-line bracket placeholder (e.g. "[Rule — stated as must / never]") is a
+  // template fill-in-the-blank slot, not a fact — skip it so shared boilerplate
+  // across independent template files (K-73) isn't flagged as a duplicated fact.
+  if (/^\[[^\]]+\]$/.test(delisted)) return "";
+  const cleaned = delisted
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
     .replace(/[\x60*_]/g, "")
     .replace(/\s+/g, " ")

@@ -13,7 +13,7 @@ entry-shape: 'Last: <=160 chars -> refs'
 # Process
 
 Phase: Work
-Last: K-71 published (create-playbook 3.3.0, playbook-skill 3.2.0, templateVersion 2.2.0); K-72 archive roll-over + kanban Done trim done; X4 refined with LJS hard-cap rule -> 05-kanban.md
-Next: K-73 (checker false-positive fix) and K-74 (K-67/K-68 date anomaly), then Q-07 to Q-10, then pipeline optimizations -> 05-kanban.md
-Open: questions Q-07 to Q-10 logged for discussion; K-73/K-74 queued -> 02-exploration.md
+Last: K-73 fixed check.js placeholder false positive (CLI 3.3.1); K-74 closed (K-67/K-68 stamped done 2026-11-26, confirmed via progress log) -> 05-kanban.md
+Next: Resolve Q-07 to Q-10 (02-exploration.md), then pipeline optimizations
+Open: questions Q-07 to Q-10 logged for discussion -> 02-exploration.md
 In flight: none

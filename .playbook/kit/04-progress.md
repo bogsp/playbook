@@ -28,3 +28,6 @@ entry-shape: 'date | Completed|Decided|Fixed | <=160 chars | refs'
 2026-12-11 | Completed | K-71: bumped create-playbook 3.2.0->3.3.0, playbook-skill 3.1.0->3.2.0 for templateVersion 2.2.0; build, zips, e2e test, budget and drift checks all pass | CHANGELOG.md
 2026-12-11 | Completed | K-72: rolled 2026-11-05/11-26 entries (13 lines) to _archives/progress/2026-11.md, restoring 04-progress.md headroom | -> _archives/progress/2026-11.md
 2026-12-11 | Completed | Rolled K-65 out of kanban Done (12->11) to _archives/kanban/done-2026-11.md; flagged K-67/K-68 no-date anomaly as K-74 | -> 05-kanban.md
+2026-12-11 | Completed | Rolled K-58/K-60 out of kanban Done (12->10) to _archives/kanban/done-2026-11.md to restore the latest-10 rule | -> 05-kanban.md
+2026-12-11 | Completed | K-73: normalizeFactLine in check.js now skips whole-line bracket placeholders, clearing the concern.md/integration.md false positive; bumped create-playbook 3.3.0->3.3.1 | -> packages/create-playbook/lib/check.js
+2026-12-11 | Completed | K-74: confirmed via 2026-11-26 progress entries that K-67 and K-68 were done that day; stamped done 2026-11-26 in kanban, closing the no-date anomaly | -> 05-kanban.md
