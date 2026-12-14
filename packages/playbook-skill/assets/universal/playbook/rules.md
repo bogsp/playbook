@@ -139,3 +139,13 @@ changes.
 ## Incremental Execution & Verification (Refinement)
 - C3 Clarification: An intentionally scoped task or Phase 1 MVP is valid if its scope and unhandled paths are explicitly declared in the task context. C3 strictly forbids accidental omissions, silent stubs, or fake implementations.
 - Verification Standards: Before marking work resolved, provide proportional proof of completion (e.g., test output, build/lint logs, or explicit behavioral snapshots).
+
+## Suggested Methods
+
+### LJS Method (Lookup, Justify, Select)
+- **Lookup:** Inspect local files, tests, and docs, and search the internet for best practices, industry standards, and viable solutions or analogues from other fields.
+- **Justify:** Compare viable options against project goals, constraints, and standards, noting trade-offs and rejecting options that break rules or add unapproved stand-ins.
+- **Select:** Pick the best fit, record the decision in `_refs/decisions/D-nn.md`, update kit files within budget, and list any remaining items for confirmation.
+
+### Copy/Paste Bash Commands Method
+- Provide self-contained, copy/paste-ready Bash command blocks with explicit paths and verification steps directly without waiting for confirmation prompts.
