@@ -24,3 +24,4 @@ Later: Implementation of playbook archive, audit, and expand commands
 - [x] T-03 Enforce strict stage gates and update rules.md & pipeline.md -> packages/create-playbook/templates/universal/playbook/
 
 ## Known Issues
+- [ ] T-04 Fix create-playbook bin/repository warnings, bump version & publish npm -> packages/create-playbook/package.json
