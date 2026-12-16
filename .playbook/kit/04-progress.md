@@ -32,3 +32,4 @@ entry-shape: 'date | Completed|Decided|Fixed | <=160 chars | refs'
 2026-12-11 | Completed | K-73: normalizeFactLine in check.js now skips whole-line bracket placeholders, clearing the concern.md/integration.md false positive; bumped create-playbook 3.3.0->3.3.1 | -> packages/create-playbook/lib/check.js
 2026-12-11 | Completed | K-74: confirmed via 2026-11-26 progress entries that K-67 and K-68 were done that day; stamped done 2026-11-26 in kanban, closing the no-date anomaly | -> 05-kanban.md
 2026-12-12 | Completed | K-75: added core rule C14 (explain IDs and terms in plain words) to rules.md copies, CHANGELOG 2.3.0, templateVersion 2.3.0; packages not republished | -> CHANGELOG.md
+2026-12-16 | Decided | Owner directive queued (K-76): compress shipped template copy, same meaning, source files only; owner approves publish. | -> _refs/directives/compress-templates.md

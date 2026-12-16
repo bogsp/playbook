@@ -13,7 +13,7 @@ entry-shape: 'Last: <=160 chars -> refs'
 # Process
 
 Phase: Work
-Last: K-75 added core rule C14 (explain IDs in plain words), templateVersion 2.3.0; packages not yet republished -> CHANGELOG.md
+Last: Queued K-76: compress shipped template copy (directive written, not started) -> _refs/directives/compress-templates.md
 Next: Resolve Q-07 to Q-10 (02-exploration.md), then pipeline optimizations
 Open: questions Q-07 to Q-10 logged for discussion -> 02-exploration.md
 In flight: none

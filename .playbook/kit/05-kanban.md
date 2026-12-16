@@ -13,6 +13,7 @@ entry-shape: '[K-nn] title <=80 | type | blocked-by | -> link'
 # Kanban
 
 ## Backlog
+[K-76] Compress shipped template copy; same meaning, source files only | DDA | owner OK to publish | -> _refs/directives/compress-templates.md
 
 ## In Progress
 

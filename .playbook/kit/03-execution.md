@@ -22,6 +22,7 @@ Later: Implementation of playbook archive, audit, and expand commands
 - [x] T-01 Refactor and fix create-playbook update execution & publish v3.1.11 -> packages/create-playbook/bin/cli.js
 - [x] T-02 Lock future CLI expansions and maintenance specs into template kit -> packages/create-playbook/templates/universal/playbook/
 - [x] T-03 Enforce strict stage gates and update rules.md & pipeline.md -> packages/create-playbook/templates/universal/playbook/
+- [ ] T-05 Compress shipped template copy per directive (K-76) -> .playbook/kit/_refs/directives/compress-templates.md
 
 ## Known Issues
 - [ ] T-04 Fix create-playbook bin/repository warnings, bump version & publish npm -> packages/create-playbook/package.json
