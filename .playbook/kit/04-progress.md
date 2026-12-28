@@ -33,3 +33,5 @@ entry-shape: 'date | Completed|Decided|Fixed | <=160 chars | refs'
 2026-12-11 | Completed | K-74: confirmed via 2026-11-26 progress entries that K-67 and K-68 were done that day; stamped done 2026-11-26 in kanban, closing the no-date anomaly | -> 05-kanban.md
 2026-12-12 | Completed | K-75: added core rule C14 (explain IDs and terms in plain words) to rules.md copies, CHANGELOG 2.3.0, templateVersion 2.3.0; packages not republished | -> CHANGELOG.md
 2026-12-16 | Decided | Owner directive queued (K-76): compress shipped template copy, same meaning, source files only; owner approves publish. | -> _refs/directives/compress-templates.md
+2026-12-28 | Fixed | Cleanup table stages 6-9 match pipeline.md (Tests, Work, QA, Handoff); skill assets not rebuilt | playbook/.playbook/maintenance.md
+2026-12-28 | Fixed | Shipped template phase list and domain maps include Tests and QA | playbook/.playbook/kit/01-process.md vocabulary-*/_index.md

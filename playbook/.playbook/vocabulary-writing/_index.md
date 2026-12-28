@@ -20,7 +20,9 @@ This folder adapts Playbook for writing and editorial projects — articles, boo
 | Mapping | Structure — sections, narrative flow, argument paths |
 | Rules | Editorial standards — voice, style, what is and isn't in scope |
 | Planning | Piece and section definitions |
+| Tests | Checks written from the editorial standards before drafting |
 | Work | Writing and editing |
+| QA | Evidence the finished piece meets those standards |
 | Handoff | Published or delivered work |
 
 ---

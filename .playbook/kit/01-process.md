@@ -13,7 +13,7 @@ entry-shape: 'Last: <=160 chars -> refs'
 # Process
 
 Phase: Work
-Last: Queued K-76: compress shipped template copy (directive written, not started) -> _refs/directives/compress-templates.md
-Next: Resolve Q-07 to Q-10 (02-exploration.md), then pipeline optimizations
+Last: Template phase list and four domain maps now include Tests and QA -> playbook/.playbook/kit/01-process.md
+Next: Resolve Q-07 to Q-10 (02-exploration.md); K-76 compress still queued; rebuild skill assets when publishing
 Open: questions Q-07 to Q-10 logged for discussion -> 02-exploration.md
 In flight: none

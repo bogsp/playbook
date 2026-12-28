@@ -12,7 +12,7 @@ entry-shape: 'Last: <=160 chars -> refs'
 
 # Process
 
-Phase: [Audit | Discovery | Mapping | Rules | Planning | Work | Handoff]
+Phase: [Audit | Discovery | Mapping | Rules | Planning | Tests | Work | QA | Handoff]
 Last: [what finished, <=160 chars -> refs]
 Next: [up to 3, <=160 chars each -> refs]
 Open: [flags and open questions -> 02-exploration]
