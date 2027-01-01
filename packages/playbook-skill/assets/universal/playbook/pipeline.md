@@ -19,7 +19,7 @@ produces something concrete that the next stage builds on. Skipping a stage
 means the next one is built on guesswork.
 
 ```
-Thinking → Discovery → Mapping → Rules → Planning → Work → Handoff
+Thinking → Discovery → Mapping → Rules → Planning → Tests → Work → QA → Handoff
 ```
 
 Existing projects add one stage at the front — understanding what already
@@ -29,12 +29,14 @@ exists before anything changes.
 |---|---|---|
 | 0 — Audit | Understand what already exists | Findings in `docs/rewrite/` |
 | 1 — Thinking | Get aligned and stay aligned | Session files in [kit/](kit/) |
-| 2 — Discovery | Define what you're making and why | A brief in `docs/` |
+| 2 — Discovery | Define the foundation, architecture and PRD | Discovery documents in `docs/` |
 | 3 — Mapping | Walk every path before building anything | Path documents in `docs/flows/` |
 | 4 — Rules | Write what every piece must follow | Rules documents in `docs/contracts/` |
-| 5 — Planning | Define every piece before touching it | Planning documents in `.playbook/` |
-| 6 — Work | Do the work against the plan | Your output |
-| 7 — Handoff | Capture what was built and why | A snapshot in `docs/rollout/` |
+| 5 — Planning | Define every piece before touching it (DDA, Document Driven Architecture) | Planning documents in `.playbook/` |
+| 6 — Tests | Write the checks before the work | Tests committed before code |
+| 7 — Work | Do the work against the plan | Your output |
+| 8 — QA | Prove the work meets the criteria | Results in `kit/06-qa.md` |
+| 9 — Handoff | Capture what was built and why | A snapshot in `docs/rollout/` |
 
 ---
 
@@ -115,7 +117,7 @@ The six kit files are the project's state, each with one job and a size budget: 
 Update `kit/01-process.md` and `kit/04-progress.md` at the end of every
 session. These two files are never optional.
 
-**Close out:** at the end of every session, budgets are checked and anything over is rolled over to `_archives/` (see [kit/00-guide.md](kit/00-guide.md)).
+**Close out:** at the end of every session, budgets are checked and anything well over target is rolled over to `_archives/` (see [kit/00-guide.md](kit/00-guide.md)).
 
 ---
 
@@ -193,7 +195,17 @@ technical detail below:
 
 ---
 
-## Stage 6 — Work
+## Stage 6 — Tests
+
+Turn the contracts into checks before any work starts, so the work cannot bend the checks to pass.
+
+**Produces:** tests in the project's test folder, one set per contract, committed before the work
+**Done when:** every contract rule has a test and each test fails for the right reason before work begins
+**Close out:** tests stay read-only during Work; changing one is a planning task, not a work step.
+
+---
+
+## Stage 7 — Work
 
 Do the work against the planning documents. The plan is the source of truth —
 if the work diverges from it, update the plan first, then continue.
@@ -206,7 +218,17 @@ Run the Phase Completion Checklist in [docs/code-standards.md](../docs/code-stan
 
 ---
 
-## Stage 7 — Handoff
+## Stage 8 — QA
+
+Verify the finished work against the Discovery acceptance criteria and the contracts, with evidence.
+
+**Produces:** results in `kit/06-qa.md`, one file per check in `kit/_tests/`
+**Done when:** every check passes with evidence and is signed off
+**Close out:** passed checks are archived; failures return to Work as tickets.
+
+---
+
+## Stage 9 — Handoff
 
 A snapshot of what was built and why, generated at each milestone. Never
 written by hand — always generated from the planning documents and session

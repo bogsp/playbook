@@ -20,7 +20,9 @@ This folder adapts Playbook for manufacturing projects — product development, 
 | Mapping | Production flows — assembly sequences, process paths, quality checkpoints |
 | Rules | Manufacturing standards — tolerances, compliance requirements, process constraints |
 | Planning | Part and process definitions |
+| Tests | Checks written from the tolerances before manufacture |
 | Work | Manufacture and assembly |
+| QA | Evidence the finished product meets the specification |
 | Handoff | Delivered and verified product |
 
 ---

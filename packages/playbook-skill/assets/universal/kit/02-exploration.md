@@ -23,3 +23,4 @@ D-01 | [YYYY-MM-DD] | [the decision and its key detail, <=160 chars] | -> _refs/
 ## Constraints
 
 CN-01 | [limit the project must respect, <=160 chars] | -> link
+- Standardize test templates under .playbook/kit/_tests/ following Playbook frontmatter, naming, and section conventions for uniform contract/gate test suites across projects.

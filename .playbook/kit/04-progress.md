@@ -35,3 +35,5 @@ entry-shape: 'date | Completed|Decided|Fixed | <=160 chars | refs'
 2026-12-16 | Decided | Owner directive queued (K-76): compress shipped template copy, same meaning, source files only; owner approves publish. | -> _refs/directives/compress-templates.md
 2026-12-28 | Fixed | Cleanup table stages 6-9 match pipeline.md (Tests, Work, QA, Handoff); skill assets not rebuilt | playbook/.playbook/maintenance.md
 2026-12-28 | Fixed | Shipped template phase list and domain maps include Tests and QA | playbook/.playbook/kit/01-process.md vocabulary-*/_index.md
+2027-01-02 | Decided | D-22: kit budgets are targets that warn; roll-over only above 1.5x target or for finished material (C11); four rule files edited, assets rebuilt | -> _refs/decisions/D-22.md
+2027-01-02 | Fixed | Baseline, not fixed: pnpm budget script broken, Biome 36 errors 8 warnings, progress file has mixed CRLF/LF; drift now clean; resync deferred | -> _refs/decisions/D-22.md

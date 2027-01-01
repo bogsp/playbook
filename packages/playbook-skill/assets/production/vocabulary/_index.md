@@ -20,7 +20,9 @@ This folder adapts Playbook for production and operations projects — campaigns
 | Mapping | Production paths — delivery sequences, dependencies, approval flows |
 | Rules | Production standards — quality thresholds, approval requirements, constraints |
 | Planning | Deliverable and role definitions |
+| Tests | Checks written from the production standards before production |
 | Work | Production and delivery |
+| QA | Evidence the finished deliverable meets those standards |
 | Handoff | Delivered and signed-off work |
 
 ---

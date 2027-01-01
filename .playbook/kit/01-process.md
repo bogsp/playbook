@@ -13,7 +13,7 @@ entry-shape: 'Last: <=160 chars -> refs'
 # Process
 
 Phase: Work
-Last: Template phase list and four domain maps now include Tests and QA -> playbook/.playbook/kit/01-process.md
-Next: Resolve Q-07 to Q-10 (02-exploration.md); K-76 compress still queued; rebuild skill assets when publishing
+Last: Kit budgets are now targets that warn; roll-over only above 1.5x target or finished material -> _refs/decisions/D-22.md
+Next: After Bizkit: copy 4 changed rule files to Lab and Bizkit (approved); Q-07 to Q-10 (02-exploration.md); K-76 compress queued
 Open: questions Q-07 to Q-10 logged for discussion -> 02-exploration.md
 In flight: none

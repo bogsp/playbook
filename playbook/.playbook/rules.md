@@ -88,7 +88,7 @@ Update these before the session ends or when context reaches 80% — do not wait
 
 1. `kit/01-process.md` — current phase and what is next.
 2. `kit/04-progress.md` — one line per event: Completed, Decided, or Fixed, with references.
-3. Check each kit file against its budget (see `kit/00-guide.md`); roll over any file that is over.
+3. Check each kit file against its budget target (see Kit Budgets in `kit/00-guide.md`); roll over only a file well over target or holding finished material.
 
 Then: run a sync check (C6), update the project's structure if components changed (C8), and confirm every touched file's frontmatter matches its shape, card or purpose block (C7) — before logging progress, not after.
 

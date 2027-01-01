@@ -20,7 +20,9 @@ This folder adapts Playbook for software projects. Every stage of the pipeline m
 | Mapping | Runtime flows and sequences |
 | Rules | Implementation contracts |
 | Planning | Component and module architecture (DDA) |
+| Tests | Checks written from the contracts before any code |
 | Work | Code |
+| QA | Evidence that the finished code meets the contracts |
 | Handoff | Deployment milestone |
 
 ---

@@ -27,13 +27,15 @@ Cleanup is part of finishing, not a separate chore. Before moving on, tidy what 
 | Stage | Before moving on |
 | --- | --- |
 | 0 — Audit | Findings are in `02-exploration.md` and `03-execution.md`. Superseded inventory notes in `docs/rewrite/` are archived. The system map, decision record, and risk register stay active until the rewrite they describe is done. |
-| 1 — Thinking | At the end of every session: budgets checked, anything over rolled over to `_archives/` (see [kit/00-guide.md](kit/00-guide.md)). |
+| 1 — Thinking | At the end of every session: budgets checked, anything well over target rolled over to `_archives/` (see [kit/00-guide.md](kit/00-guide.md)). |
 | 2 — Discovery | The brief is approved and is the only live version. Earlier drafts are archived. |
 | 3 — Mapping | `docs/flows/_index.md` lists every flow. A path that no longer exists is archived, with a pointer left behind. |
 | 4 — Rules | Every contract maps to a flow. No section is marked `TODO`. Superseded rule versions are archived. |
 | 5 — Planning | The project map in `_index.md` matches the filesystem. Retired components are archived (see Planning Documents). No section is marked `TODO` on an approved document. |
-| 6 — Work | Plan and work agree (sync check). Done tasks in `03-execution.md` and Done tickets in `05-kanban.md` are rolled over. Fixed issues are closed. Before QA sign-off: every finished piece has an active planning document; nothing depends on anything outside its declared connections or integrations; each planning document matches the work; no `status: draft` document sits on a path in use. |
-| 7 — Handoff | The snapshot in `docs/rollout/` is generated. Kit files reflect the final state. The finished phase is archived from `03-execution.md` and `04-progress.md`. |
+| 6 — Tests | Tests are committed before Work and stay read-only during Work. Changing a test is a Planning task. |
+| 7 — Work | Plan and work agree (sync check). Done tasks in `03-execution.md` and Done tickets in `05-kanban.md` are rolled over. Fixed issues are closed. Before QA sign-off: every finished piece has an active planning document; nothing depends on anything outside its declared connections or integrations; each planning document matches the work; no `status: draft` document sits on a path in use. |
+| 8 — QA | Every check in `kit/06-qa.md` has evidence and a sign-off. Passed checks are archived. Failures return to Work as tickets. |
+| 9 — Handoff | The snapshot in `docs/rollout/` is generated. Kit files reflect the final state. The finished phase is archived from `03-execution.md` and `04-progress.md`. |
 
 ---
 
@@ -60,7 +62,7 @@ Cleanup is part of finishing, not a separate chore. Before moving on, tidy what 
 
 ## Signs a File Needs Attention
 
-- A kit file is over its budget (see [kit/00-guide.md](kit/00-guide.md))
+- A kit file is well over its budget target (see [kit/00-guide.md](kit/00-guide.md))
 - [02-exploration.md](kit/02-exploration.md) has decisions that nobody references anymore
 - [03-execution.md](kit/03-execution.md) has tasks that have been done for weeks
 - A planning document describes something that was rewritten or removed

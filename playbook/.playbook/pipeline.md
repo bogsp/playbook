@@ -117,7 +117,7 @@ The six kit files are the project's state, each with one job and a size budget: 
 Update `kit/01-process.md` and `kit/04-progress.md` at the end of every
 session. These two files are never optional.
 
-**Close out:** at the end of every session, budgets are checked and anything over is rolled over to `_archives/` (see [kit/00-guide.md](kit/00-guide.md)).
+**Close out:** at the end of every session, budgets are checked and anything well over target is rolled over to `_archives/` (see [kit/00-guide.md](kit/00-guide.md)).
 
 ---
 
